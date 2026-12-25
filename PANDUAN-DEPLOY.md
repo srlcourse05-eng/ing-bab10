@@ -8,16 +8,14 @@ web-balap-karung/          ← folder inilah yang di-push (git init di sini)
 ├── js/config.js           ← alamat GAS (boleh kosong)
 ├── js/data.js             ← materi dan soal
 ├── js/app.js
-├── assets/images/         ← logo dan gambar Anda
-├── DAFTAR-GAMBAR.md
+├── assets/images/         ← logo dan 17 gambar SVG
 └── PANDUAN-DEPLOY.md
 Kode.gs                    ← terpisah, hanya untuk Apps Script (jangan di-push)
 ```
 
-## A. Siapkan gambar
-1. Simpan logo S.R.L Course sebagai `assets/images/logo-srl.png`.
-2. Buat gambar 3D sesuai `DAFTAR-GAMBAR.md`, simpan di folder yang sama.
-3. Gambar yang belum ada akan tampil sebagai kotak berisi deskripsi adegan.
+## A. Gambar dan logo
+Logo dan 17 gambar SVG sudah ada di `assets/images/`. Tidak perlu menyiapkan apa pun.
+Untuk mengganti sebuah gambar, simpan berkas baru dengan nama yang sama.
 
 ## B. Google Apps Script (opsional)
 Web sudah berjalan tanpa bagian ini. Lewati jika tidak perlu.
@@ -54,7 +52,7 @@ Jika diminta password di terminal, pakai **Personal Access Token** (https://gith
 ## D. Memperbarui
 ```
 git add .
-git commit -m "Perbarui gambar"
+git commit -m "Perbarui web"
 git push
 ```
 Lalu muat ulang dengan Ctrl+Shift+R.

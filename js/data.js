@@ -3,23 +3,23 @@
    Urutan pilihan diacak otomatis oleh app.js. */
 const DATA_LOKAL = {
   gambar: {
-    hero:      { f: 'hero-balap-karung.jpg', d: 'Anak-anak Indonesia melompat dengan kaki di dalam karung di halaman sekolah' },
-    banner:    { f: 'banner-permainan.jpg', d: 'Anak-anak bermain berbagai permainan tradisional di halaman sekolah' },
-    kartu1:    { f: 'kartu-pertemuan-1.jpg', d: 'Kumpulan alat permainan tradisional di halaman sekolah' },
-    kartu2:    { f: 'kartu-pertemuan-2.jpg', d: 'Dua anak berbicara tentang permainan yang disukai' },
-    kartu3:    { f: 'kartu-pertemuan-3.jpg', d: 'Seorang anak mewawancarai temannya sambil membawa buku catatan' },
-    kartu4:    { f: 'kartu-pertemuan-4.jpg', d: 'Seorang anak presentasi di depan kelas' },
-    karung:    { f: 'balap-karung.jpg', d: 'Anak-anak melompat dengan kedua kaki di dalam karung menuju garis akhir' },
-    egrang:    { f: 'egrang.jpg', d: 'Anak berjalan di atas dua batang bambu yang memiliki pijakan kaki' },
-    congklak:  { f: 'congklak.jpg', d: 'Dua anak duduk berhadapan dengan papan berlubang berisi biji-bijian' },
-    gobak:     { f: 'gobak-sodor.jpg', d: 'Dua tim anak di lapangan bergaris, satu tim menjaga garis dan satu tim berusaha lewat' },
-    umpet:     { f: 'petak-umpet.jpg', d: 'Seorang anak menutup mata di dekat pohon, teman-temannya bersembunyi' },
-    suka:      { f: 'suka-congklak.jpg', d: 'Anak perempuan tersenyum senang sambil memegang biji permainan' },
-    tidaksuka: { f: 'tidak-suka.jpg', d: 'Anak laki-laki menggelengkan kepala dengan sopan di dekat karung' },
-    tanya:     { f: 'tanya-jawab.jpg', d: 'Dua anak saling bertanya dan menjawab dengan ramah' },
-    wawancara: { f: 'wawancara.jpg', d: 'Seorang anak mewawancarai teman di bangku sekolah dan mencatat jawabannya' },
-    terimakasih:{ f: 'terima-kasih.jpg', d: 'Dua anak tersenyum dan saling berterima kasih setelah wawancara' },
-    presentasi:{ f: 'presentasi.jpg', d: 'Anak berdiri di depan kelas menunjukkan kertas berisi diagram batang' }
+    hero:      { f: 'hero-balap-karung.svg', d: 'Anak-anak Indonesia melompat dengan kaki di dalam karung di halaman sekolah' },
+    banner:    { f: 'banner-permainan.svg', d: 'Anak-anak bermain berbagai permainan tradisional di halaman sekolah' },
+    kartu1:    { f: 'kartu-pertemuan-1.svg', d: 'Kumpulan alat permainan tradisional di halaman sekolah' },
+    kartu2:    { f: 'kartu-pertemuan-2.svg', d: 'Dua anak berbicara tentang permainan yang disukai' },
+    kartu3:    { f: 'kartu-pertemuan-3.svg', d: 'Seorang anak mewawancarai temannya sambil membawa buku catatan' },
+    kartu4:    { f: 'kartu-pertemuan-4.svg', d: 'Seorang anak presentasi di depan kelas' },
+    karung:    { f: 'balap-karung.svg', d: 'Anak-anak melompat dengan kedua kaki di dalam karung menuju garis akhir' },
+    egrang:    { f: 'egrang.svg', d: 'Anak berjalan di atas dua batang bambu yang memiliki pijakan kaki' },
+    congklak:  { f: 'congklak.svg', d: 'Dua anak duduk berhadapan dengan papan berlubang berisi biji-bijian' },
+    gobak:     { f: 'gobak-sodor.svg', d: 'Dua tim anak di lapangan bergaris, satu tim menjaga garis dan satu tim berusaha lewat' },
+    umpet:     { f: 'petak-umpet.svg', d: 'Seorang anak menutup mata di dekat pohon, teman-temannya bersembunyi' },
+    suka:      { f: 'suka-congklak.svg', d: 'Anak perempuan tersenyum senang sambil memegang biji permainan' },
+    tidaksuka: { f: 'tidak-suka.svg', d: 'Anak laki-laki menggelengkan kepala dengan sopan di dekat karung' },
+    tanya:     { f: 'tanya-jawab.svg', d: 'Dua anak saling bertanya dan menjawab dengan ramah' },
+    wawancara: { f: 'wawancara.svg', d: 'Seorang anak mewawancarai teman di bangku sekolah dan mencatat jawabannya' },
+    terimakasih:{ f: 'terima-kasih.svg', d: 'Dua anak tersenyum dan saling berterima kasih setelah wawancara' },
+    presentasi:{ f: 'presentasi.svg', d: 'Anak berdiri di depan kelas menunjukkan kertas berisi diagram batang' }
   },
 
   pertemuan: [
