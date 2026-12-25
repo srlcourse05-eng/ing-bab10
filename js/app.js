@@ -334,6 +334,7 @@
     const h = location.hash.slice(1);
     if (!ambilNama() && h !== '') { location.hash = ''; return; }
     $('#ke-beranda').hidden = h === '';
+    $('#keluar').hidden = h === '';
     const m = h.match(/^p(\d)\/(awal|materi|kuis)$/);
     const p = m && DATA.pertemuan.find(x => x.id === +m[1]);
     if (p) {
@@ -343,6 +344,15 @@
     else halamanMasuk();
     window.scrollTo(0, 0);
   }
+
+  // Keluar: hapus nama dan semua jawaban, lalu kembali ke halaman awal.
+  $('#keluar').addEventListener('click', () => {
+    if (!confirm('Keluar dan kembali ke halaman awal? Jawaban yang sedang dikerjakan akan hilang.')) return;
+    namaCadangan = '';
+    try { sessionStorage.removeItem(KUNCI_NAMA); } catch (e) { /* mode privat */ }
+    Object.keys(sesi).forEach(k => delete sesi[k]);
+    location.hash = '';
+  });
 
   /* ---------- Muat data (GAS opsional) ---------- */
   async function mulai() {

@@ -15,6 +15,7 @@ main{flex:1;width:100%;margin:0 auto;padding:1rem clamp(12px,2vw,48px)}
 footer{text-align:center;padding:16px;background:var(--biru);color:#fff;font-size:.95rem}
 .tombol{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:3rem;padding:.4rem 1.2rem;border:2px solid var(--biru);border-radius:12px;background:var(--biru);color:#fff;font-family:inherit;font-size:1rem;font-weight:600;line-height:1.3;cursor:pointer;text-decoration:none}
 .tombol.garis{background:var(--putih);color:var(--biru)}
+.tombol.keluar{background:var(--merah);border-color:var(--merah)}
 .tombol.hijau{background:var(--hijau);border-color:var(--hijau)}
 .tombol.kecil{min-height:44px;padding:6px 14px;font-size:.95rem}
 .tombol:disabled{opacity:.45;cursor:not-allowed}
@@ -95,4 +96,13 @@ svg.diagram{width:100%;height:auto;margin-top:12px}
   h1{font-size:1.6rem}
   .grid,.grid.empat,.pilihan{grid-template-columns:minmax(0,1fr)}
   .nomor{grid-template-columns:repeat(5,1fr)}
+}
+/* Header: tombol tetap sebaris di HP */
+.atas .baris{flex-wrap:nowrap}
+.merek span{white-space:nowrap}
+@media(max-width:420px){
+  .atas{padding:8px 10px;gap:6px}
+  .merek{gap:6px;font-size:.95rem}
+  .merek img{height:2.2rem;max-width:3.6rem}
+  .atas .tombol{padding:.3rem .7rem;font-size:.95rem}
 }
