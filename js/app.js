@@ -65,16 +65,17 @@
 
   /* ---------- Halaman awal ---------- */
   function halamanMasuk() {
-    tampil(`<div class="pintu">
+    tampil(`<div class="pintu dua">
+      ${gambar('hero')}
+      <div>
       <h1>I Like Playing Balap Karung</h1>
       <p><strong>English Digital Book – Grade 5</strong></p>
-      ${gambar('hero')}
       <form class="kartu" id="form-masuk" novalidate>
         <label for="nama"><strong>Nama Pengguna</strong></label>
         <input type="text" id="nama" maxlength="40" autocomplete="off" required value="${esc(ambilNama())}">
         <div id="galat" class="info tidak" hidden>Nama Pengguna wajib diisi.</div>
         <button class="tombol" type="submit">Mulai Belajar</button>
-      </form></div>`);
+      </form></div></div>`);
     $('#form-masuk').addEventListener('submit', e => {
       e.preventDefault();
       const n = $('#nama').value.trim();
@@ -86,9 +87,10 @@
 
   /* ---------- Beranda ---------- */
   function beranda() {
-    tampil(`<h1>Welcome, ${esc(ambilNama())}!</h1>
-      ${gambar('banner')}
-      <div class="grid">${DATA.pertemuan.map(p => `<article class="kartu">
+    tampil(`<div class="sambut"><div><h1>Welcome, ${esc(ambilNama())}!</h1>
+        <p>Pilih pertemuan, lalu tekan <strong>Buka Materi</strong>.</p></div>
+        ${gambar('banner')}</div>
+      <div class="grid empat">${DATA.pertemuan.map(p => `<article class="kartu">
         ${gambar(p.gambar)}
         <span class="label">Pertemuan ${p.id} • 2 JP</span>
         <h2>${esc(p.judul)}</h2><p>${esc(p.ringkas)}</p>
@@ -101,15 +103,16 @@
   /* ---------- A. Pengetahuan awal ---------- */
   function pengetahuanAwal(p) {
     const k = keadaan(p.id);
-    tampil(kepala(p, 'Pengetahuan Awal') + p.awal.map((q, i) => `<section class="kartu" data-i="${i}">
+    tampil(kepala(p, 'Pengetahuan Awal') + '<div class="awal">' + p.awal.map((q, i) => `<section class="kartu" data-i="${i}">
       <h3>${i + 1}. ${esc(q.q)}</h3>
-      ${gambar(q.g, true, true)}
+      <div class="dua">${gambar(q.g, true)}<div>
       ${q.t === 'pilih'
         ? q.o.map(o => `<button type="button" class="opsi${k.awal[i] === o ? ' pilih' : ''}" data-o="${esc(o)}">${esc(o)}</button>`).join('')
         : `<textarea rows="3" aria-label="Jawabanmu" placeholder="Tulis jawabanmu di sini">${esc(k.esai[i] || '')}</textarea>
            <button type="button" class="tombol kecil kirim-esai">Lihat Tanggapan</button>`}
       <div class="info" role="status" ${k.awal[i] === undefined ? 'hidden' : ''}><strong>Untuk refleksi:</strong> ${esc(q.c)}</div>
-    </section>`).join('') + `<div class="baris antara">
+      </div></div>
+    </section>`).join('') + `</div><div class="baris antara">
       <span id="hitung" role="status"></span>
       <button type="button" class="tombol hijau" id="lanjut">Lanjut ke Materi</button></div>`);
 
@@ -146,9 +149,9 @@
     const total = p.materi.length;
     const h = p.materi[Math.min(k.halaman, total - 1)];
     let html = kepala(p, `Materi • Halaman ${k.halaman + 1} dari ${total}`);
-    html += `<article class="kartu"><h2>${esc(h.judul)}</h2>${gambar(h.g, false, true)}<p>${esc(h.teks)}</p></article>`;
+    html += `<article class="kartu dua">${gambar(h.g, false)}<div><h2>${esc(h.judul)}</h2><p>${esc(h.teks)}</p></div></article>`;
 
-    if (h.kartu) html += `<div class="grid" style="margin-bottom:16px">${h.kartu.map((c, i) => `<div class="kartu">
+    if (h.kartu) html += `<div class="deret lima">${h.kartu.map((c, i) => `<div class="kartu">
         ${gambar(c.g, true)}
         <button type="button" class="tombol garis buka" aria-expanded="false" data-i="${i}">Buka Kartu ${i + 1}</button>
         <div class="info" hidden><strong lang="en">${esc(c.en)}</strong><br>${esc(c.id)}<br>${tListen(c.en)}</div>
@@ -158,8 +161,10 @@
         <div class="balon"><strong>${esc(siapa)}:</strong> <span lang="en">${esc(en)}</span><br><small>${esc(id)}</small><br>${tListen(en)}</div>
         ${gambar(g)}</div>`).join('')}</div></section>`;
 
+    if (h.vocab || h.contoh) html += '<div class="sejajar">';
     if (h.vocab) html += `<section class="kartu"><h3>Vocabulary (Kosakata)</h3>${h.vocab.map(v => barisKata(v[0], v[1])).join('')}</section>`;
     if (h.contoh) html += `<section class="kartu"><h3>Examples (Contoh)</h3>${h.contoh.map(v => barisKata(v[0], v[1])).join('')}</section>`;
+    if (h.vocab || h.contoh) html += '</div>';
 
     if (h.dialog) html += `<section class="kartu"><div class="baris antara"><h3>Dialog / Contoh</h3>
         <div class="baris"><button type="button" class="tombol kecil" data-suara="${esc(h.dialog.map(d => d[1]).join(' '))}">Listen Semua</button>
@@ -168,7 +173,7 @@
 
     if (h.hasil) html += tabelHasil(h.hasil);
     if (h.tabelIsi) html += tabelIsian(k);
-    if (h.latih) html += `<section class="kartu"><h3>Latihan Singkat</h3>${h.latih.map((l, i) => soalLatih(l, i)).join('')}</section>`;
+    if (h.latih) html += `<section class="kartu"><h3>Latihan Singkat</h3><div class="sejajar">${h.latih.map((l, i) => soalLatih(l, i)).join('')}</div></section>`;
 
     html += `<div class="baris antara">
       <button type="button" class="tombol garis" id="mundur">${k.halaman ? 'Halaman Sebelumnya' : 'Pengetahuan Awal'}</button>
@@ -244,10 +249,10 @@
     const batang = data.map(([n, v], i) => `<text x="0" y="${i * 50 + 30}" font-size="18">${esc(n)}</text>
       <rect x="150" y="${i * 50 + 10}" width="${v / maks * 300}" height="30" rx="6" fill="${i % 2 ? '#1f7a45' : '#1558a6'}"/>
       <text x="${160 + v / maks * 300}" y="${i * 50 + 31}" font-size="18" font-weight="bold">${v}</text>`).join('');
-    return `<section class="kartu"><h3>Contoh Tabel Hasil Wawancara</h3><div class="gulung"><table>
+    return `<section class="kartu"><h3>Contoh Tabel Hasil Wawancara</h3><div class="dua"><div class="gulung"><table>
       <thead><tr><th>Favorite game</th><th>Number of students</th></tr></thead>
       <tbody>${data.map(d => `<tr><td>${esc(d[0])}</td><td>${d[1]}</td></tr>`).join('')}</tbody></table></div>
-      <svg class="diagram" viewBox="0 0 490 ${data.length * 50 + 5}" role="img" aria-label="Diagram batang: ${esc(data.map(d => `${d[0]} ${d[1]} siswa`).join(', '))}">${batang}</svg></section>`;
+      <svg class="diagram" viewBox="0 0 490 ${data.length * 50 + 5}" role="img" aria-label="Diagram batang: ${esc(data.map(d => `${d[0]} ${d[1]} siswa`).join(', '))}">${batang}</svg></div></section>`;
   }
 
   function tabelIsian(k) {
@@ -273,9 +278,10 @@
       <section class="kartu">
         <div class="baris antara"><h2>Soal ${z.i + 1} dari ${n}</h2><span class="label">${jenis} • 5 poin</span></div>
         <div class="nomor" aria-label="Indikator jawaban">${p.kuis.map((_, i) => `<button type="button" data-n="${i}" class="${z.jawab[i] !== undefined ? 'isi ' : ''}${i === z.i ? 'kini' : ''}" aria-label="Soal ${i + 1}, ${z.jawab[i] !== undefined ? 'sudah' : 'belum'} dijawab">${i + 1}</button>`).join('')}</div>
-        ${q.g ? gambar(q.g, true, true) : ''}
-        <h3>${esc(q.q)}</h3>
-        ${z.opsi[z.i].map((o, x) => `<button type="button" class="opsi${z.jawab[z.i] === o ? ' pilih' : ''}" aria-pressed="${z.jawab[z.i] === o}" data-x="${x}">${esc(o)}</button>`).join('')}
+        <div class="${q.g ? 'dua' : ''}">${q.g ? gambar(q.g, true) : ''}<div>
+        <h3 class="tanya">${esc(q.q)}</h3>
+        <div class="${q.g ? '' : 'pilihan'}">${z.opsi[z.i].map((o, x) => `<button type="button" class="opsi${z.jawab[z.i] === o ? ' pilih' : ''}" aria-pressed="${z.jawab[z.i] === o}" data-x="${x}">${esc(o)}</button>`).join('')}</div>
+        </div></div>
         <div class="info tidak" id="pesan" role="alert" hidden></div>
       </section>
       <div class="baris antara">
@@ -312,9 +318,9 @@
         <p>Nilaimu, ${esc(ambilNama())}:</p><div class="nilai">${nilai}</div>
         <p><strong>Benar: ${benar}</strong> • <strong>Salah: ${p.kuis.length - benar}</strong></p></section>
       ${tombol}<h2>Pembahasan</h2>
-      ${p.kuis.map((q, i) => { const ok = z.jawab[i] === q.j; return `<section class="kartu">
+      <div class="deret">${p.kuis.map((q, i) => { const ok = z.jawab[i] === q.j; return `<section class="kartu">
         <h3>${i + 1}. ${esc(q.q)}</h3>${q.g ? gambar(q.g, false) : ''}
-        <div class="info ${ok ? 'ya' : 'tidak'}"><strong>${ok ? 'Benar' : 'Salah'}</strong><br>Jawabanmu: ${esc(z.jawab[i])}${ok ? '' : `<br>Kunci: ${esc(q.j)}`}<br>${esc(q.b)}</div></section>`; }).join('')}
+        <div class="info ${ok ? 'ya' : 'tidak'}"><strong>${ok ? 'Benar' : 'Salah'}</strong><br>Jawabanmu: ${esc(z.jawab[i])}${ok ? '' : `<br>Kunci: ${esc(q.j)}`}<br>${esc(q.b)}</div></section>`; }).join('')}</div>
       ${tombol}`);
     isi.querySelectorAll('.ulangi').forEach(b => b.addEventListener('click', () => {
       keadaan(p.id).kuis = buatKuis(p); kuis(p); window.scrollTo(0, 0);
@@ -346,7 +352,7 @@
       const jam = setTimeout(() => batas.abort(), CONFIG.BATAS_TUNGGU_MS);
       try {
         const r = await (await fetch(CONFIG.GAS_URL, { signal: batas.signal })).json();
-        if (r.success && r.data && r.data.pertemuan) DATA = r.data;
+        if (r.success && r.data && r.data.pertemuan) DATA = Object.assign({}, r.data, { gambar: DATA_LOKAL.gambar }); // daftar gambar selalu mengikuti folder web
       } catch (e) {
         console.warn('GAS tidak terjangkau, memakai materi lokal.', e);
       } finally { clearTimeout(jam); }
